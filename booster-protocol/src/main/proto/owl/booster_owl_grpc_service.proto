@@ -1,0 +1,76 @@
+syntax = "proto3";
+import "google/protobuf/any.proto";
+import "protocol/booster_grpc_protocol.proto";
+
+option java_multiple_files = true;
+option java_package = "com.zjkj.booster.owl";
+option csharp_namespace = "Owl.OwlProtocol";
+package com.zjkj.booster.owl ;
+
+service ReportService {
+
+  rpc report (ReportPayload) returns (com.zjkj.booster.protocol.GrpcResponse){
+
+  }
+
+}
+message ReportPayload {
+  OriginType type = 1 ;
+  google.protobuf.Any data = 2;
+}
+
+message ExceptionPayload {
+  string traceId = 1;
+  string swTraceId = 2;
+  string time = 3;
+  string exceptionMessage = 4;
+  google.protobuf.Any message = 5;
+  ReportType type = 6;
+  string serviceName = 7;
+}
+
+message HttpExceptionPayload {
+  string classMethod = 1;
+  string method = 2;
+  string arg = 3;
+  string exception = 4;
+  string uri = 5;
+  string getArg = 6;
+
+}
+
+message MqExceptionPayload {
+  string producer = 1;
+  string consumer = 2;
+  string env = 3;
+}
+
+message MqAlertPayload {
+  /**
+   * 队列名称
+   */
+  string exchange = 1;
+  /**
+   * 队列名称
+   */
+  string queue = 2;
+
+  /**
+   * vhost
+   */
+  string vhost = 3;
+  /**
+   * 告警原因
+   */
+  string alarmReason = 4;
+}
+
+enum ReportType {
+  HTTP = 0;
+  MQ = 1;
+}
+
+enum OriginType {
+  EXCEPTION = 0;
+  ALARM = 1;
+}

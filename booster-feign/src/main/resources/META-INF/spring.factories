@@ -1,0 +1,2 @@
+org.springframework.boot.autoconfigure.EnableAutoConfiguration=\
+  com.zjkj.booster.feign.config.BoosterFeignAutoConfiguration

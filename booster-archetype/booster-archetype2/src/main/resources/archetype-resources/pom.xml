@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+#set($words = $rootArtifactId.split("-"))
+#set($rootArtifactIdCapitalized = "")
+#foreach($word in $words)
+#set($rootArtifactIdCapitalized = $rootArtifactIdCapitalized + $word.substring(0, 1).toUpperCase() + $word.substring(1))
+#end
+    <modelVersion>4.0.0</modelVersion>
+    <parent>
+        <groupId>com.zjkj.booster</groupId>
+        <artifactId>booster-parent</artifactId>
+        <version>${version}</version>
+    </parent>
+
+    #if($groupId!="com.zjkj")<groupId>${groupId}</groupId>
+    #end<artifactId>${artifactId}</artifactId>
+    <version>${revision}</version>
+    <packaging>pom</packaging>
+
+    <properties>
+        <revision>0.0.1-SNAPSHOT</revision>
+    </properties>
+
+    <!--项目子模块-->
+    <modules>
+        <module>${rootArtifactId}-sdk</module>
+        <module>${rootArtifactId}-service</module>
+    </modules>
+
+</project>

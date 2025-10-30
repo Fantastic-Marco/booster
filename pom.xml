@@ -1,0 +1,406 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  ~
+  ~      Copyright (c) 2018-2025, booster All rights reserved.
+  ~
+  ~  Redistribution and use in source and binary forms, with or without
+  ~  modification, are permitted provided that the following conditions are met:
+  ~
+  ~ Redistributions of source code must retain the above copyright notice,
+  ~  this list of conditions and the following disclaimer.
+  ~  Redistributions in binary form must reproduce the above copyright
+  ~  notice, this list of conditions and the following disclaimer in the
+  ~  documentation and/or other materials provided with the distribution.
+  ~  Neither the name of the pig4cloud.com developer nor the names of its
+  ~  contributors may be used to endorse or promote products derived from
+  ~  this software without specific prior written permission.
+  ~  Author: booster
+  ~
+  -->
+
+<project xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://maven.apache.org/POM/4.0.0"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <groupId>com.zjkj.booster</groupId>
+    <artifactId>booster-parent</artifactId>
+    <version>${revision}</version>
+    <packaging>pom</packaging>
+    <name>${project.artifactId}</name>
+
+    <modules>
+        <module>booster-common</module>
+        <module>booster-core</module>
+        <module>booster-data</module>
+        <module>booster-json</module>
+        <module>booster-web</module>
+        <module>booster-feign</module>
+        <module>booster-lock</module>
+        <module>booster-sequence</module>
+        <module>booster-oss</module>
+        <module>booster-util</module>
+        <module>booster-messaging</module>
+        <module>booster-logging</module>
+        <module>booster-testing</module>
+        <module>booster-starter</module>
+        <module>booster-yibuyun</module>
+        <module>booster-archetype</module>
+        <module>booster-canal</module>
+        <module>booster-protocol</module>
+        <module>booster-owl</module>
+        <module>booster-config</module>
+        <module>booster-apm</module>
+        <module>booster-dependencies</module>
+        <module>booster-message</module>
+    </modules>
+
+    <properties>
+        <!-- 项目版本定义 -->
+        <revision>0.0.6-robot-RELEASE</revision>
+        <booster.version>${revision}</booster.version>
+        <!-- 编译定义 -->
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <java.version>11</java.version>
+        <maven.compiler.source>${java.version}</maven.compiler.source>
+        <maven.compiler.target>${java.version}</maven.compiler.target>
+        <!-- 项目构建插件 -->
+        <lombok-plugin.version>1.18.20.0</lombok-plugin.version>
+        <flatten-maven-plugin.version>1.4.1</flatten-maven-plugin.version>
+        <maven-help-plugin.version>3.2.0</maven-help-plugin.version>
+        <maven-compiler-plugin.version>3.10.1</maven-compiler-plugin.version>
+        <maven-resources-plugin.version>3.1.0</maven-resources-plugin.version>
+        <maven-surefire-plugin.version>2.22.2</maven-surefire-plugin.version>
+        <maven-filtering.plugin.version>3.1.1</maven-filtering.plugin.version>
+        <maven-source-plugin.version>3.2.1</maven-source-plugin.version>
+        <maven-release-plugin.version>3.0.0</maven-release-plugin.version>
+        <protobuf-java.version>3.16.3</protobuf-java.version>
+        <os-maven-plugin.version>1.6.2</os-maven-plugin.version>
+        <protobuf-maven-plugin.version>0.6.1</protobuf-maven-plugin.version>
+        <protoc-gen-grpc-java.version>1.30.2</protoc-gen-grpc-java.version>
+        <spring-boot-maven-plugin.version>2.7.7</spring-boot-maven-plugin.version>
+    </properties>
+
+    <dependencies>
+        <dependency>
+            <groupId>org.projectlombok</groupId>
+            <artifactId>lombok</artifactId>
+            <scope>provided</scope>
+        </dependency>
+        <!--配置文件处理器  -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-configuration-processor</artifactId>
+            <optional>true</optional>
+        </dependency>
+    </dependencies>
+    <dependencyManagement>
+        <dependencies>
+            <!--booster 公共版本定义-->
+            <dependency>
+                <groupId>com.zjkj.booster</groupId>
+                <artifactId>booster-dependencies</artifactId>
+                <version>${revision}</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+            <!--booster start -->
+            <dependency>
+                <groupId>com.zjkj.booster</groupId>
+                <artifactId>booster-apm</artifactId>
+                <version>${booster.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.zjkj.booster</groupId>
+                <artifactId>booster-common</artifactId>
+                <version>${booster.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.zjkj.booster</groupId>
+                <artifactId>booster-core</artifactId>
+                <version>${booster.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.zjkj.booster</groupId>
+                <artifactId>booster-config</artifactId>
+                <version>${booster.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.zjkj.booster</groupId>
+                <artifactId>booster-util</artifactId>
+                <version>${booster.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.zjkj.booster</groupId>
+                <artifactId>booster-json</artifactId>
+                <version>${booster.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.zjkj.booster</groupId>
+                <artifactId>booster-web</artifactId>
+                <version>${booster.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.zjkj.booster</groupId>
+                <artifactId>booster-feign</artifactId>
+                <version>${booster.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.zjkj.booster</groupId>
+                <artifactId>booster-yibuyun</artifactId>
+                <version>${booster.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.zjkj.booster</groupId>
+                <artifactId>booster-data-mybatis</artifactId>
+                <version>${booster.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.zjkj.booster</groupId>
+                <artifactId>booster-data-redis</artifactId>
+                <version>${booster.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.zjkj.booster</groupId>
+                <artifactId>booster-sequence</artifactId>
+                <version>${booster.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.zjkj.booster</groupId>
+                <artifactId>booster-web-starter</artifactId>
+                <version>${booster.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.zjkj.booster</groupId>
+                <artifactId>booster-feign-starter</artifactId>
+                <version>${booster.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.zjkj.booster</groupId>
+                <artifactId>booster-lock</artifactId>
+                <version>${booster.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.zjkj.booster</groupId>
+                <artifactId>booster-oss</artifactId>
+                <version>${booster.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.zjkj.booster</groupId>
+                <artifactId>booster-logging</artifactId>
+                <version>${booster.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.zjkj.booster</groupId>
+                <artifactId>booster-canal</artifactId>
+                <version>${booster.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.zjkj.booster</groupId>
+                <artifactId>booster-protocol</artifactId>
+                <version>${booster.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.zjkj.booster</groupId>
+                <artifactId>booster-owl</artifactId>
+                <version>${booster.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.zjkj.booster</groupId>
+                <artifactId>booster-messaging</artifactId>
+                <version>${booster.version}</version>
+            </dependency>
+
+            <dependency>
+                <groupId>com.zjkj.booster</groupId>
+                <artifactId>booster-message</artifactId>
+                <version>${booster.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.zjkj.booster</groupId>
+                <artifactId>booster-testing</artifactId>
+                <version>${booster.version}</version>
+                <scope>test</scope>
+            </dependency>
+            <!-- booster end -->
+        </dependencies>
+    </dependencyManagement>
+    <!-- ================================================      组件包发布地址    ====================================================================== -->
+<!--    <distributionManagement>-->
+<!--        <snapshotRepository>-->
+<!--            <id>nexus-snapshots</id>-->
+<!--            <name>SNAPSHOTS</name>-->
+<!--            <url>https://maven.szzhijing.com/repository/snapshots</url>-->
+<!--        </snapshotRepository>-->
+<!--        <repository>-->
+<!--            <id>nexus-releases</id>-->
+<!--            <name>RELEASES</name>-->
+<!--            <url>https://maven.szzhijing.com/repository/releases</url>-->
+<!--        </repository>-->
+<!--    </distributionManagement>-->
+
+    <distributionManagement>
+        <snapshotRepository>
+            <id>nexus-snapshots</id>
+            <name>SNAPSHOTS</name>
+            <url>https://nexus.robotees.tech/repository/snapshots</url>
+        </snapshotRepository>
+
+        <repository>
+            <id>nexus-releases</id>
+            <name>RELEASES</name>
+            <url>https://nexus.robotees.tech/repository/releases</url>
+        </repository>
+    </distributionManagement>
+    <!-- ================================================      构建插件    ====================================================================== -->
+    <build>
+        <finalName>${project.name}</finalName>
+        <resources>
+            <resource>
+                <directory>src/main/resources</directory>
+                <includes>
+                    <include>**/*</include>
+                </includes>
+                <filtering>true</filtering>
+            </resource>
+        </resources>
+        <pluginManagement>
+            <plugins>
+                <!-- 该插件是Maven提供的插件，用来编译项目代码-->
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-compiler-plugin</artifactId>
+                    <version>${maven-compiler-plugin.version}</version>
+                    <configuration>
+                        <release>${java.version}</release>
+                        <target>${java.version}</target>
+                        <forceJavacCompilerUse>true</forceJavacCompilerUse>
+                    </configuration>
+                </plugin>
+                <!-- 该插件用于打包或者过滤resources文件-->
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-resources-plugin</artifactId>
+                    <version>${maven-resources-plugin.version}</version>
+                    <configuration>
+                        <delimiters>
+                            <delimiter>${resource.delimiter}</delimiter>
+                        </delimiters>
+                        <useDefaultDelimiters>false</useDefaultDelimiters>
+                    </configuration>
+                    <dependencies>
+                        <dependency>
+                            <groupId>org.apache.maven.shared</groupId>
+                            <artifactId>maven-filtering</artifactId>
+                            <version>${maven-filtering.plugin.version}</version>
+                        </dependency>
+                    </dependencies>
+                </plugin>
+                <!-- 该插件用于打包spring-boot可执行的jar，在mvn package之后再次repackage-->
+                <plugin>
+                    <groupId>org.springframework.boot</groupId>
+                    <artifactId>spring-boot-maven-plugin</artifactId>
+                    <version>${spring-boot-maven-plugin.version}</version>
+                    <configuration>
+                        <fork>true</fork>
+                        <!--<mainClass>${start-class}</mainClass>-->
+                    </configuration>
+                    <executions>
+                        <execution>
+                            <goals>
+                                <goal>repackage</goal>
+                            </goals>
+                        </execution>
+                    </executions>
+                </plugin>
+                <!-- 该插件用于执行应用程序的单元测试-->
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-surefire-plugin</artifactId>
+                    <version>${maven-surefire-plugin.version}</version>
+                    <configuration>
+                        <!-- 处理 setAccessible(true) 的警告 -->
+                        <argLine>
+                            --illegal-access=permit
+                        </argLine>
+                    </configuration>
+                </plugin>
+            </plugins>
+        </pluginManagement>
+
+        <plugins>
+            <!-- 该插件会在打包时在名称上加入时间戳, 其信息由 maven-help-plugin 插件提供  -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-help-plugin</artifactId>
+                <version>${maven-help-plugin.version}</version>
+                <inherited>false</inherited>
+                <executions>
+                    <execution>
+                        <id>generate-effective-dependencies-pom</id>
+                        <phase>generate-resources</phase>
+                        <goals>
+                            <goal>effective-pom</goal>
+                        </goals>
+                    </execution>
+                </executions>
+            </plugin>
+            <!-- 该插件用于处理lombok注解 -->
+            <plugin>
+                <groupId>org.projectlombok</groupId>
+                <artifactId>lombok-maven-plugin</artifactId>
+                <version>${lombok-plugin.version}</version>
+                <configuration>
+                    <encoding>${project.build.sourceEncoding}</encoding>
+                </configuration>
+                <executions>
+                    <execution>
+                        <phase>generate-sources</phase>
+                        <goals>
+                            <goal>delombok</goal>
+                        </goals>
+                    </execution>
+                </executions>
+            </plugin>
+            <!-- 该插件用于打包项目源文件 -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-source-plugin</artifactId>
+                <version>${maven-source-plugin.version}</version>
+                <executions>
+                    <execution>
+                        <id>attach-sources</id>
+                        <phase>verify</phase>
+                        <goals>
+                            <goal>jar</goal>
+                        </goals>
+                    </execution>
+                </executions>
+            </plugin>
+            <!--该插件用于处理版本占位符-->
+            <plugin>
+                <groupId>org.codehaus.mojo</groupId>
+                <artifactId>flatten-maven-plugin</artifactId>
+                <version>${flatten-maven-plugin.version}</version>
+                <configuration>
+                    <updatePomFile>true</updatePomFile>
+                    <flattenMode>resolveCiFriendliesOnly</flattenMode>
+                </configuration>
+                <executions>
+                    <execution>
+                        <id>flatten</id>
+                        <phase>process-resources</phase>
+                        <goals>
+                            <goal>flatten</goal>
+                        </goals>
+                    </execution>
+                    <execution>
+                        <id>flatten.clean</id>
+                        <phase>clean</phase>
+                        <goals>
+                            <goal>clean</goal>
+                        </goals>
+                    </execution>
+                </executions>
+            </plugin>
+        </plugins>
+    </build>
+</project>

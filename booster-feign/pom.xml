@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <parent>
+        <groupId>com.zjkj.booster</groupId>
+        <artifactId>booster-parent</artifactId>
+        <version>${revision}</version>
+    </parent>
+
+    <artifactId>booster-feign</artifactId>
+
+    <description>
+        feign相关:
+        公共配置、拦截器、过滤器
+    </description>
+
+    <dependencies>
+        <dependency>
+            <groupId>com.zjkj.booster</groupId>
+            <artifactId>booster-common</artifactId>
+            <optional>true</optional>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.cloud</groupId>
+            <artifactId>spring-cloud-starter-openfeign</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>javax.servlet</groupId>
+            <artifactId>javax.servlet-api</artifactId>
+        </dependency>
+    </dependencies>
+</project>

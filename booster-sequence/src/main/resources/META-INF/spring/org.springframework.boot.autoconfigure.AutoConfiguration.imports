@@ -1,0 +1,2 @@
+com.zjkj.booster.sequence.config.SequenceAutoConfiguration
+com.zjkj.booster.sequence.config.MPGeneratorAutoConfiguration

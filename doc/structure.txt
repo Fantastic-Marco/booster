@@ -1,0 +1,32 @@
+booster
+├── booster-apm                             APM模块
+├── booster-archetype                       项目生成模块
+│   ├── booster-archetype2                  包含 sdk、service 两个模块的模板
+│   └── booster-archetype3                  包含 sdk、common、service 两个模块的模板
+├── booster-canal                           Canal模块
+├── booster-common                          公共模块
+├── booster-config                          配置模块
+├── booster-core                            核心模块
+├── booster-data                            数据模块
+│   ├── booster-data-elasticsearch          Elasticsearch模块
+│   ├── booster-data-mongo                  MongoDB模块
+│   ├── booster-data-mybatis                Mybatis模块
+│   └── booster-data-redis                  Redis模块
+├── booster-dependencies                    依赖管理模块
+├── booster-feign                           Feign模块
+├── booster-json                            Json模块
+├── booster-lock                            分布式锁模块
+├── booster-logging                         日志模块
+├── booster-messaging                       消息模块
+├── booster-oss                             OSS模块
+├── booster-owl                             告警模块
+├── booster-protocol                        GRPC定义模块
+├── booster-sequence                        分码模块
+├── booster-starter                         starter
+│   ├── booster-feign-starter               Feign-starter
+│   └── booster-web-starter                 Web-starter
+├── booster-testing                         单元测试模块
+├── booster-util                            工具类模块
+└── booster-web                             Web模块
+└── booster-yibuyun                         兼容模块
+

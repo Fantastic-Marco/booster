@@ -1,0 +1,7 @@
+# ConfigData Location Resolvers
+org.springframework.boot.context.config.ConfigDataLocationResolver=\
+com.zjkj.booster.config.nacos.BoosterNacosConfigDataLocationResolver
+
+# ConfigData Loaders
+org.springframework.boot.context.config.ConfigDataLoader=\
+com.zjkj.booster.config.nacos.BoosterNacosConfigDataLoader

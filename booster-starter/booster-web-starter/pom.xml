@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <parent>
+        <groupId>com.zjkj.booster</groupId>
+        <artifactId>booster-starter</artifactId>
+        <version>${revision}</version>
+    </parent>
+
+    <artifactId>booster-web-starter</artifactId>
+
+    <description>
+        定义Web 相关依赖
+    </description>
+
+    <dependencies>
+        <!-- apm模块 -->
+        <dependency>
+            <groupId>com.zjkj.booster</groupId>
+            <artifactId>booster-apm</artifactId>
+        </dependency>
+        <!-- common模块 -->
+        <dependency>
+            <groupId>com.zjkj.booster</groupId>
+            <artifactId>booster-common</artifactId>
+        </dependency>
+        <!-- config模块 -->
+        <dependency>
+            <groupId>com.zjkj.booster</groupId>
+            <artifactId>booster-config</artifactId>
+        </dependency>
+        <!-- core模块 -->
+        <dependency>
+            <groupId>com.zjkj.booster</groupId>
+            <artifactId>booster-core</artifactId>
+        </dependency>
+        <!-- core模块 -->
+        <dependency>
+            <groupId>com.zjkj.booster</groupId>
+            <artifactId>booster-json</artifactId>
+        </dependency>
+        <!-- 工具类 -->
+        <dependency>
+            <groupId>com.zjkj.booster</groupId>
+            <artifactId>booster-util</artifactId>
+        </dependency>
+        <!-- web -->
+        <dependency>
+            <groupId>com.zjkj.booster</groupId>
+            <artifactId>booster-web</artifactId>
+        </dependency>
+        <!-- mybatis -->
+        <dependency>
+            <groupId>com.zjkj.booster</groupId>
+            <artifactId>booster-data-mybatis</artifactId>
+        </dependency>
+        <!-- redis -->
+        <dependency>
+            <groupId>com.zjkj.booster</groupId>
+            <artifactId>booster-data-redis</artifactId>
+        </dependency>
+        <!-- sequence -->
+        <dependency>
+            <groupId>com.zjkj.booster</groupId>
+            <artifactId>booster-sequence</artifactId>
+        </dependency>
+        <!-- lock -->
+        <dependency>
+            <groupId>com.zjkj.booster</groupId>
+            <artifactId>booster-lock</artifactId>
+        </dependency>
+        <!-- oss -->
+        <dependency>
+            <groupId>com.zjkj.booster</groupId>
+            <artifactId>booster-oss</artifactId>
+        </dependency>
+        <!-- 日志 -->
+        <dependency>
+            <groupId>com.zjkj.booster</groupId>
+            <artifactId>booster-logging</artifactId>
+        </dependency>
+        <!-- 告警依赖 -->
+        <dependency>
+            <groupId>com.zjkj.booster</groupId>
+            <artifactId>booster-owl</artifactId>
+        </dependency>
+
+        <!-- 切面 -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-aop</artifactId>
+        </dependency>
+
+        <!-- Web 容器 -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-undertow</artifactId>
+        </dependency>
+
+        <!--注册中心客户端-->
+        <dependency>
+            <groupId>com.alibaba.cloud</groupId>
+            <artifactId>spring-cloud-starter-alibaba-nacos-discovery</artifactId>
+        </dependency>
+        <!--配置中心客户端-->
+        <dependency>
+            <groupId>com.alibaba.cloud</groupId>
+            <artifactId>spring-cloud-starter-alibaba-nacos-config</artifactId>
+        </dependency>
+
+        <!-- openfeign配置 -->
+        <dependency>
+            <groupId>org.springframework.cloud</groupId>
+            <artifactId>spring-cloud-starter-openfeign</artifactId>
+        </dependency>
+        <!-- okhttp 扩展 -->
+        <dependency>
+            <groupId>io.github.openfeign</groupId>
+            <artifactId>feign-okhttp</artifactId>
+        </dependency>
+        <!-- LB 扩展 -->
+        <dependency>
+            <groupId>org.springframework.cloud</groupId>
+            <artifactId>spring-cloud-starter-loadbalancer</artifactId>
+        </dependency>
+
+        <!-- 监控 -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-actuator</artifactId>
+        </dependency>
+    </dependencies>
+</project>

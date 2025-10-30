@@ -1,0 +1,2 @@
+com.zjkj.booster.data.mybatis.config.BoosterMybatisPlusAutoConfiguration
+com.zjkj.booster.data.mybatis.config.BoosterDataPermissionAutoConfiguration

@@ -1,0 +1,3 @@
+com.zjkj.booster.data.redis.config.RedisMessageConfiguration
+com.zjkj.booster.data.redis.config.RedisTemplateConfiguration
+com.zjkj.booster.data.redis.config.RedisCommandsAutoConfiguration

@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration scan="true" scanPeriod="60 seconds" debug="false">
+    <!-- 注意, 如需覆盖本文件, 请注意引入 logback-base xml 文件, 并且在引入之前必须声明 projectName & logPath 变量 -->
+    <springProperty scope="context" name="applicationName" source="spring.application.name" defaultValue="logging"/>
+    <springProperty scope="context" name="loggingOutputLen" source="logging.outputLen" defaultValue="0"/>
+    <!-- 注意文件系统权限 根据运维的要求,去掉日志写入磁盘目录
+    <springProperty scope="context" name="loggingFilePath" source="logging.file.path" defaultValue="/data/logs"/>
+    <property scope="context" name="logPath" value="${loggingFilePath}/${applicationName}"/>
+    -->
+    <!-- 应用名称 鹰眼APM配置 可与上面变量applicationName合并 -->
+    <springProperty scope="context" name="APPNAME" source="spring.application.name"/>
+    <!-- 环境 鹰眼APM配置 -->
+    <springProperty scope="context" name="ENV" source="spring.profiles.active"/>
+    <!-- kafka地址 鹰眼APM配置 -->
+    <springProperty scope="context" name="KAFKA_SERVERS" source="baibu.apm.kafka.servers"/>
+    <include resource="logback-base.xml"/>
+    <!--输出到控制台-->
+    <appender name="console" class="ch.qos.logback.core.ConsoleAppender">
+        <!-- 鹰眼APM配置 -->
+        <filter class="com.zjframework.baibu.log.logback.filter.ConsoleTraceLogFilter"/>
+        <encoder class="ch.qos.logback.core.encoder.LayoutWrappingEncoder">
+            <charset>${encoding}</charset>
+            <layout class="org.apache.skywalking.apm.toolkit.log.logback.v1.x.TraceIdPatternLogbackLayout">
+                <pattern>${consoleOutputPattern}</pattern>
+            </layout>
+        </encoder>
+    </appender>
+     <!-- 上报 apm 平台 -->
+    <appender name="skywalking-grpc-log" class="org.apache.skywalking.apm.toolkit.log.logback.v1.x.log.GRPCLogClientAppender">
+        <encoder class="ch.qos.logback.core.encoder.LayoutWrappingEncoder">
+            <layout class="org.apache.skywalking.apm.toolkit.log.logback.v1.x.TraceIdPatternLogbackLayout">
+                <pattern>${consoleOutputPattern}</pattern>
+            </layout>
+        </encoder>
+    </appender>
+    <!-- 输出到kafka 鹰眼APM配置-->
+    <appender name="KAFKA" class="com.zjframework.baibu.log.logback.appender.KafkaAppender">
+        <appName>${APPNAME}</appName>
+        <env>${ENV}</env>
+        <kafkaHosts>${KAFKA_SERVERS}</kafkaHosts>
+    </appender>
+    <root level="info">
+        <appender-ref ref="console"/>
+        <!-- 上报 skywalking-->
+        <appender-ref ref="skywalking-grpc-log"/>
+        <!-- 上报鹰眼APM配置 -->
+        <appender-ref ref="KAFKA"/>
+    </root>
+</configuration>

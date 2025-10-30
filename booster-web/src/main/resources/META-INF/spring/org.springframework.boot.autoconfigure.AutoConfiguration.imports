@@ -1,0 +1,3 @@
+com.zjkj.booster.web.config.BoosterWebAutoConfiguration
+com.zjkj.booster.web.config.RestTemplateConfiguration
+com.zjkj.booster.web.exception.BoosterGlobalExceptionHandler

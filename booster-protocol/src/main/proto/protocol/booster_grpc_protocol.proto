@@ -1,0 +1,41 @@
+syntax = "proto3";
+import "google/protobuf/any.proto";
+
+option java_multiple_files = true;
+option java_package = "com.zjkj.booster.protocol";
+option csharp_namespace = "Booster.BoosterProtocol";
+package com.zjkj.booster.protocol ;
+
+message GrpcResponse {
+
+  // 描述业务流程是否成功
+  bool successful = 1;
+
+  // 响应业务码
+  string code = 2;
+
+  // 响应信息
+  string message = 3;
+
+  // 响应数据
+  google.protobuf.Any data = 4;
+}
+
+message GrpcUser {
+  // 当前用户id
+  int64 currentUserId = 1;
+  // 当前用户编号
+  string currentUserCode = 2;
+  // 当前用户名称
+  string currentUserName = 3;
+  // 当前用户部门id
+  int64 currentDepartmentId = 4 ;
+  // 租户ID（对应南京sso companyId）
+  int64 tenantId = 5 ;
+  // 租户ID（对应南京sso companyId）
+  string systemCode = 6;
+  // 百布用户ID
+  string baiBuUserId = 7;
+  // 对应的token
+  string ssoToken = 8;
+}

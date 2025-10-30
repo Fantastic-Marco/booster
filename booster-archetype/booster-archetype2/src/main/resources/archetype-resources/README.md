@@ -1,0 +1,14 @@
+##  xxxx 项目
+
+项目描述 ....
+
+
+### 项目结构
+
+```
+项目根目录
+├── ${rootArtifactId}-sdk -- 业务接口(实体,DTO,utils,feign接口)
+├── ${rootArtifactId}-service -- 业务实现
+```
+
+

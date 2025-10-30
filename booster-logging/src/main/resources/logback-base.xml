@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<included>
+    <contextName>logback</contextName>
+    <property name="encoding" value="utf-8"/>
+    <!-- console 日志输出格式 -->
+    <property name="consoleOutputPattern"
+              value="[%d{yyyy-MM-dd HH:mm:ss.SSS}] [%-5level] [SWTraceId - %tid] [%X{X-B3-TraceId:-}] [%X{bbTraceId}] [%c] - %limitedMessage%n"/>
+    <!-- http://logback.qos.ch/manual/layouts.html#customConversionSpecifier -->
+    <!-- 控制输出字符数 -->
+    <conversionRule conversionWord="limitedMessage"
+                    converterClass="com.zjkj.booster.logging.converter.LimitedMessageClassicConverter"/>
+   <!--- 根据运维要求,去除日志写入磁盘相关 - -->
+   <!-- 设定 log 的最大存放日期, 30 天以前的 log 会被清除
+   <property name="maxSurviveTime" value="30"/>
+   -->
+    <!-- SizeBasedTriggeringPolicy class 初始化时按 byte 计算, 这里设定 98MB 即分割文件
+    <property name="fileSplitSize" value="98MB"/>
+    -->
+    <!-- 设定每天最大的文件分割数, 超出会覆盖旧的记录
+    <property name="minFileSplitIndex" value="1"/>
+    <property name="maxFileSplitIndex" value="999"/>
+    -->
+    <!--- 根据运维要求,去除日志写入磁盘相关 - -->
+    <!-- file 日志输出格式, 日志会空多一行防止眼疲劳
+    <property name="fileOutputPattern"
+              value="[%d{yyyy-MM-dd HH:mm:ss.SSS}] [%-5level] [SWTraceId - %tid] [TraceId=%X{X-B3-TraceId:-}] [SpanId=%X{X-B3-SpanId:-}] [%X{bbTraceId}] [ParentSpanId=%X{X-B3-ParentSpanId:-}] [%c] - %limitedMessage%n%n"/>
+    -->
+
+    <!--- 根据运维要求,去除日志写入磁盘相关 - -->
+    <!-- 总的日志文件
+    <appender name="masterFile" class="ch.qos.logback.core.rolling.RollingFileAppender">
+        <file>${logPath}/${applicationName}_master_old.log</file>
+        <rollingPolicy class="ch.qos.logback.core.rolling.SizeAndTimeBasedRollingPolicy">
+            <fileNamePattern>${logPath}/${applicationName}_master_old_%d{yyyy-MM-dd}-%i.log</fileNamePattern>
+            <maxHistory>${maxSurviveTime}</maxHistory>
+            <maxFileSize>${fileSplitSize}</maxFileSize>
+        </rollingPolicy>
+
+        <encoder class="ch.qos.logback.core.encoder.LayoutWrappingEncoder">
+            <charset>${encoding}</charset>
+            <layout class="org.apache.skywalking.apm.toolkit.log.logback.v1.x.TraceIdPatternLogbackLayout">
+                <pattern>${fileOutputPattern}</pattern>
+            </layout>
+        </encoder>
+    </appender>
+    <appender name="asyncMasterFile" class="ch.qos.logback.classic.AsyncAppender">
+         <appender-ref ref="masterFile"/>
+
+          不丢任何日记
+        <discardingThreshold>0</discardingThreshold>
+
+        阻塞队列最多接受 512 个任务
+        <queueSize>10240</queueSize>
+    </appender>
+    总的日志文件
+    <appender name="masterJsonFile" class="ch.qos.logback.core.rolling.RollingFileAppender">
+        <file>${logPath}/${applicationName}_master.log</file>
+        <rollingPolicy class="ch.qos.logback.core.rolling.SizeAndTimeBasedRollingPolicy">
+            <fileNamePattern>${logPath}/${applicationName}_master_%d{yyyy-MM-dd}-%i.log</fileNamePattern>
+            <maxHistory>${maxSurviveTime}</maxHistory>
+            <maxFileSize>${fileSplitSize}</maxFileSize>
+        </rollingPolicy>
+        <encoder class="net.logstash.logback.encoder.LoggingEventCompositeJsonEncoder">
+            <providers>
+                <pattern>
+                    <pattern>
+                        {
+                        "timestamp": "%d{yyyy-MM-dd HH:mm:ss.SSS}",
+                        "level": "%level",
+                        "service": "${applicationName:-}",
+                        "swTrace": "%tid",
+                        "trace": "%X{X-B3-TraceId:-}",
+                        "bbTraceId": "${bbTraceId:-}",
+                        "span": "%X{X-B3-SpanId:-}",
+                        "parentSpan": "%X{X-B3-ParentSpanId:-}",
+                        "pid": "${PID:-}",
+                        "thread": "%thread",
+                        "class": "%logger[%line]",
+                        "message": "%limitedMessage",
+                        "stackTrace": "%exception"
+                        }
+                    </pattern>
+                </pattern>
+            </providers>
+        </encoder>
+    </appender>
+    <appender name="asyncMasterJsonFile" class="ch.qos.logback.classic.AsyncAppender">
+        <appender-ref ref="masterJsonFile"/>
+         不丢任何日记
+        <discardingThreshold>0</discardingThreshold>
+        阻塞队列最多接受 512 个任务
+        <queueSize>10240</queueSize>
+    </appender>
+    -->
+</included>
